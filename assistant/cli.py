@@ -1,6 +1,7 @@
 """CLI для запуска QA-помощника из терминала."""
 
 import argparse
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -50,9 +51,14 @@ def main() -> None:
     if not spec_path.is_absolute():
         spec_path = PROJECT_ROOT / spec_path
 
-    prompt = build_prompt(args.prompt, spec_path)
-    answer = ask_llm(prompt, profile_name=args.profile)
-    output_path = save_artifact(args.prompt, spec_path, answer)
+    try:
+        prompt = build_prompt(args.prompt, spec_path)
+        answer = ask_llm(prompt, profile_name=args.profile)
+        output_path = save_artifact(args.prompt, spec_path, answer)
+    except (FileNotFoundError, ValueError) as exc:
+        print(exc, file=sys.stderr)
+        sys.exit(1)
+
     print(f"Ответ сохранён: {output_path}")
 
 

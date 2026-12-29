@@ -1,8 +1,7 @@
 """Базовые smoke-тесты API и доступности локальной PostgreSQL."""
 
-import socket
-
 import httpx
+import psycopg
 
 
 def test_jsonplaceholder_post_smoke() -> None:
@@ -17,7 +16,9 @@ def test_jsonplaceholder_post_smoke() -> None:
     assert isinstance(data["body"], str) and data["body"]
 
 
-def test_postgres_port_reachable() -> None:
-    """Проверяет, что локальный контейнер qa-postgres слушает порт 5432."""
-    with socket.create_connection(("127.0.0.1", 5432), timeout=2.0):
-        pass
+def test_postgres_select_one() -> None:
+    """Проверяет подключение к локальной PostgreSQL и выполнение SELECT 1."""
+    dsn = "postgresql://qa_user:qa_pass@127.0.0.1:5432/qa_db"
+    with psycopg.connect(dsn, connect_timeout=2) as conn:
+        row = conn.execute("SELECT 1;").fetchone()
+    assert row == (1,)

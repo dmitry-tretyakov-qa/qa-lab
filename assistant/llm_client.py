@@ -27,10 +27,20 @@ def load_profile(profile_name: str | None = None) -> dict:
 def ask_llm(prompt: str, profile_name: str | None = None) -> str:
     """Отправляет запрос в OpenAI-compatible API и возвращает текст ответа."""
     load_dotenv(PROJECT_ROOT / ".env")
-    profile = load_profile(profile_name)
+    with MODELS_CONFIG_PATH.open("r", encoding="utf-8") as file:
+        default_name = yaml.safe_load(file)["default_profile"]
+    active_profile = profile_name or default_name
+    profile = load_profile(active_profile)
 
     api_key_env = profile.get("api_key_env", "LLM_API_KEY")
-    api_key = os.getenv(api_key_env) or "ollama"
+    api_key = os.getenv(api_key_env, "").strip()
+    if not api_key:
+        if active_profile == "local_ollama":
+            api_key = "ollama"
+        else:
+            raise ValueError(
+                f"Не задан {api_key_env}. Скопируйте .env.example в .env и добавьте ключ."
+            )
 
     client = OpenAI(
         base_url=profile["base_url"],

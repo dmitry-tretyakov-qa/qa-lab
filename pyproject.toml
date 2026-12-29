@@ -9,6 +9,7 @@ dependencies = [
     "openai",
     "python-dotenv",
     "pyyaml",
+    "psycopg[binary]",
     "ruff",
 ]
 
