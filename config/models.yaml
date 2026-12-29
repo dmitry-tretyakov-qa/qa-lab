@@ -1,0 +1,17 @@
+# Профили моделей для OpenAI-compatible адаптера
+default_profile: cloud_openai
+
+profiles:
+  # Облачный OpenAI-compatible API
+  cloud_openai:
+    base_url: "https://api.openai.com/v1"
+    model: "gpt-4o-mini"
+    api_key_env: "LLM_API_KEY"
+    temperature: 0.2
+
+  # Локальная модель через Ollama
+  local_ollama:
+    base_url: "http://localhost:11434/v1"
+    model: "qwen2.5-coder:7b"
+    api_key_env: "LLM_API_KEY"
+    temperature: 0.2

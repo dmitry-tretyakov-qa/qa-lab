@@ -1,0 +1,21 @@
+# Секреты и локальное окружение
+.env
+.env.*
+!.env.example
+
+# Виртуальные окружения
+.venv/
+venv/
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Артефакты тестов и линтера
+artifacts/
+.pytest_cache/
+.ruff_cache/
+
+# macOS
+.DS_Store
