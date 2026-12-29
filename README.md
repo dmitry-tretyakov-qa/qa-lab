@@ -2,6 +2,7 @@
 
 Локальная песочница для автоматизации рутинных QA-задач на macOS: генерация автотестов по спецификациям API, разбор логов падений `pytest`, а также проверка REST API и базы данных PostgreSQL. Проект построен на простом Python-коде без тяжёлых AI-фреймворков и легко переключается между облачными OpenAI-compatible API и локальными моделями.
 
+[![CI](https://github.com/dmitry-tretyakov-qa/qa-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/dmitry-tretyakov-qa/qa-lab/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat&logo=python&logoColor=white)
 ![pytest](https://img.shields.io/badge/pytest-9.2-0A9EDC?style=flat&logo=pytest&logoColor=white)
 ![httpx](https://img.shields.io/badge/httpx-0.29-4B8BBE?style=flat)
@@ -21,6 +22,8 @@ qa-lab/
 ├── config/              # Профили моделей (models.yaml: cloud_openai, local_ollama)
 ├── prompts/             # Шаблоны промптов (generate_test.md, fix_failure.md)
 ├── specs/               # Спецификации API для генерации тестов (example.md)
+├── examples/            # Примеры вывода QA-помощника (example_test_output.md)
+├── sql/                 # Учебная схема БД (init.sql) и QA-шпаргалка (qa_queries.sql)
 ├── tests/api/           # «Руки»: детерминированные автотесты (test_smoke.py)
 ├── artifacts/           # Сохранённые ответы LLM (не коммитятся в git)
 ├── docker-compose.yml   # Локальный стенд PostgreSQL 16 Alpine (qa-postgres)
